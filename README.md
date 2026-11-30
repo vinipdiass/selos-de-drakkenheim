@@ -1,6 +1,6 @@
 # Selos de Drakkenheim
 
-Coleta de componentes de monstros, estudo de receitas e fabricação para **Foundry VTT V13** e **D&D 5e 5.3.x**, com interface em português.
+Coleta de componentes de monstros, estudo de receitas, fabricação e Contaminação de Drakkenheim para **Foundry VTT V13 e V14** e **D&D 5e 5.3.x a 6.0.x**, com interface em português.
 
 ## Instalação
 
@@ -12,10 +12,11 @@ https://github.com/vinipdiass/selos-de-drakkenheim/releases/latest/download/modu
 
 Depois, ative **Selos de Drakkenheim** em **Gerenciar módulos** no seu mundo D&D 5e. Para atualizar, use **Atualizar** na lista de módulos.
 
-O pacote requer Foundry V13.347 ou posterior da geração 13 e D&D 5e 5.3.x. Não exige Socketlib.
+O pacote permite Foundry V13.347 ou posterior das gerações 13 e 14 e D&D 5e 5.3.x a 6.0.x. O manifesto mantém V13.351 como versão verificada. A integração de V14 ainda precisa de uma sessão em mundo real. Não exige Socketlib.
 
 ## Recursos
 
+- Contaminação de 0 a 6 com controles na aba de efeitos, infecções cumulativas, sintomas nos descansos, Enfraquecido e rolagens de progressão e mutação no chat.
 - Coleta por ícones ao clicar com o botão direito em um inimigo com 0 PV.
 - Coleta exige um Container chamado **Monster Harvesting Tools** e guarda os componentes dentro dele.
 - Estudo no descanso longo descobre receitas aleatórias compatíveis ainda desconhecidas; o limite padrão usa o modificador de Inteligência.
@@ -50,4 +51,4 @@ Para gerar o ZIP no Windows:
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/package.ps1
 ```
 
-A versão 1.4.0 passou em 164 testes automatizados e em verificações de interface no navegador com o CSS real do Foundry V13 e APIs simuladas. Foram conferidos pedidos de estudo pendentes, aprovados e recusados, sorteios sem repetição, recuperação após falhas, preservação do saldo do descanso, acesso com inventário vazio ou sem receitas compatíveis, modificador de Inteligência como padrão e controles SVG. Os fluxos anteriores de coleta, fabricação e consulta de itens também foram preservados. A validação no navegador não substitui uma sessão de testes dentro de um mundo real, especialmente com fichas ou módulos de terceiros.
+A versão 1.5.0 passou em 190 testes automatizados e verificações de interface com APIs simuladas e o CSS do Foundry. A Contaminação foi conferida em duas sessões de mestre e jogador, incluindo efeitos cumulativos, testes de mutação, descanso, Enfraquecido, comandos concorrentes e preservação do inventário. Os hooks foram conferidos no código oficial do D&D 5e 5.3.1 e no sistema 6.0.6 instalado com Foundry V14.370. A validação em navegador ainda precisa ser complementada por uma sessão em mundo real, especialmente em V14 e com fichas ou módulos de descanso de terceiros.

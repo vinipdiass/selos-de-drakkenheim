@@ -1,6 +1,6 @@
 # Selos de Drakkenheim
 
-Módulo em português para **Foundry VTT V13.347 ou posterior da geração 13** e **D&D 5e 5.3.x**. Não exige Socketlib ou outros módulos.
+Módulo em português para **Foundry VTT V13.347 ou posterior das gerações 13 e 14** e **D&D 5e 5.3.x a 6.0.x**. Não exige Socketlib ou outros módulos.
 
 ## Instalação pelo manifesto
 
@@ -14,11 +14,30 @@ Depois, abra o mundo D&D 5e e ative **Selos de Drakkenheim** em **Gerenciar mód
 
 ## Instalação manual
 
-1. Extraia `selos-de-drakkenheim-v1.4.0.zip` dentro da pasta `Data/modules` do seu Foundry.
+1. Extraia `selos-de-drakkenheim-v1.5.0.zip` dentro da pasta `Data/modules` do seu Foundry.
 2. Confirme que o arquivo está em `Data/modules/selos-de-drakkenheim/module.json`, sem uma pasta duplicada no caminho.
 3. Reinicie o Foundry, abra seu mundo D&D 5e e ative **Selos de Drakkenheim** em **Gerenciar módulos**.
 
 O manifesto e o ZIP são publicados nos [Releases do GitHub](https://github.com/vinipdiass/selos-de-drakkenheim/releases).
+
+## Contaminação de Drakkenheim
+
+Na aba **Efeitos ativos** da ficha, use os botões pequenos **−** e **+** ao lado de **Contaminação X/6**. O proprietário do personagem e o mestre podem ajustar o nível entre 0 e 6. Cada nível cria um efeito passivo cumulativo, de **Infecção 1** até o nível atual, com o ícone `icons/magic/unholy/hand-fire-skeleton-pink.webp`. Ao diminuir o nível, os efeitos dos níveis superiores são removidos. Os efeitos próprios de Infecção são restaurados se forem desativados ou removidos manualmente, conforme o nível de Contaminação salvo.
+
+| Nível | Sintoma |
+| --- | --- |
+| 1 | Nenhum sintoma adicional. |
+| 2 | Metade da cura por Dados de Vida durante um descanso curto, arredondando para baixo. |
+| 3 | Bloqueia a recuperação de PV ao concluir um descanso longo. |
+| 4 | **Enfraquecido**, com desvantagem em ataques, testes de atributo, perícias e resistências que usam Força. |
+| 5 | **Perturbado**, descrito no efeito para aplicação manual. |
+| 6 | **Transformação Monstruosa**, registrada no efeito e anunciada no chat. |
+
+Os sintomas se acumulam. Reduzir de 4 para 3 encerra a desvantagem de Força, por exemplo. A cura por Dados de Vida é reduzida antes de aplicar o limite máximo de PV. A automação segue o fluxo de descanso curto do sistema, inclusive ao gastar Dados de Vida na janela desse descanso.
+
+Ao ganhar cada nível, o módulo rola **1d6** e anuncia no chat se o resultado é igual ou inferior ao nível adquirido. Esse resultado indica **Adquire uma mutação!** ou **Nenhuma mutação adquirida.** A mutação específica é definida na mesa. Ao concluir um descanso longo com Contaminação 1 ou superior, rola **1d20**. Um resultado natural 1 aumenta a Contaminação em um nível e provoca também o teste de mutação do novo nível. O limite continua sendo 6.
+
+O mestre conectado processa automaticamente as alterações para manter as sessões sincronizadas. Se não houver mestre conectado, um proprietário conectado assume esse processamento. Os botões dispensam uma aprovação manual. Os comandos internos são privados e ficam ocultos no chat, enquanto as rolagens e os avisos são públicos. O módulo conserva o registro dos comandos e do último descanso para evitar repetir aumentos e rolagens após reconexões.
 
 ## Coleta automática pelo jogador
 
@@ -133,6 +152,7 @@ Os arquivos de imagem externos não são incluídos no ZIP. As artes de The Witc
 ## Armazenamento e cópias de segurança
 
 - Receitas aprendidas, estudos e registro de recuperação: flags do próprio ator em `flags.selos-de-drakkenheim`.
+- Contaminação, último descanso e confirmação de comandos ficam nas flags do ator; as infecções ficam em seus ActiveEffects.
 - Componentes: itens `loot` normais com metadados nas flags do módulo.
 - Pedidos, receitas personalizadas e vínculos de resultado: configurações do mundo.
 - Vínculos de itens e ícones derivados: configuração do mundo `recipeResults`, por receita e raridade.
@@ -143,12 +163,14 @@ Esses dados acompanham a cópia de segurança normal do mundo. O módulo não mo
 
 ## Validação desta versão
 
+A versão 1.5.0 passa em 190 testes automatizados. A Contaminação tem testes de efeitos cumulativos, redução de sintomas, descanso, limites de PV, mutações, transformação, permissões, comandos simultâneos e recuperação de efeitos interrompidos. A interface foi conferida em duas sessões simuladas de mestre e jogador com o CSS do Foundry, incluindo a preservação do inventário e dos demais efeitos.
+
 Os botões nativos de fechar janela e alternar controles usam ícones SVG locais: X e ajustes, preservando as ações e os rótulos acessíveis do Foundry. Eles não dependem da fonte de ícones.
 
 A abertura do grimório, bancada, estudo e coleta aguarda a criação assíncrona da janela antes de trazê-la para frente. Cliques rápidos reutilizam a janela em abertura. Testes de regressão cobrem o erro `Cannot read properties of undefined (reading 'style')`, foco após fechar uma janela e atualizações do inventário sem mudar o foco.
 
 Testes automatizados cobrem regras de ND, importação, tradução, montagem de receitas, estudo aleatório, permissão do mestre, aprovação, recusa, quantidades, repetição de aprovação e restauração após falhas. A coleta automática também verifica o token inimigo, os PV, a anatomia cadastrada, o inventário de destino, a exigência de Monster Harvesting Tools, ferramentas removidas durante o pedido, armazenamento no contêiner, retirada livre, pedidos simultâneos, partes já retiradas e recuperação após falhas. A bancada tem testes de reserva de unidades, troca e remoção de materiais, compatibilidade, origem dos itens arrastados e mudanças no inventário. Componentes dentro do contêiner continuam cobertos pelos testes de estudo e fabricação.
 
-A interface possui um teste em navegador com o CSS real e as APIs do Foundry simuladas: bloqueio sem ferramentas, atualização ao adicionar ou remover o contêiner, coleta automática e manual para dentro dele, retirada livre dos componentes, coleta por ícones, grimório, estudo e revelação de receitas, anúncio bilíngue no chat, arrasto HTML5 da bolsa e de uma ficha separada, rejeição de materiais incompatíveis ou de outro personagem, pedido sem consumo antecipado e layout em janela compacta. A integração foi conferida no código do Foundry V13.351 e D&D 5e 5.3.1 instalados nesta máquina.
+A interface possui um teste em navegador com o CSS real e as APIs do Foundry simuladas: bloqueio sem ferramentas, atualização ao adicionar ou remover o contêiner, coleta automática e manual para dentro dele, retirada livre dos componentes, coleta por ícones, grimório, estudo e revelação de receitas, anúncio bilíngue no chat, arrasto HTML5 da bolsa e de uma ficha separada, rejeição de materiais incompatíveis ou de outro personagem, pedido sem consumo antecipado e layout em janela compacta. A integração de Contaminação foi conferida no código oficial do D&D 5e 5.3.1 e no código local do D&D 5e 6.0.6 com Foundry V14.370. A compatibilidade de instalação permite as gerações 13 e 14, e o manifesto mantém V13.351 como versão verificada. A geração 14 ainda precisa de validação integrada em um mundo real.
 
 Esta versão ainda precisa de uma sessão de validação dentro de um mundo real do Foundry, especialmente para fichas de terceiros e módulos que substituem o descanso padrão. Não foi instalado nem alterado nenhum mundo durante o desenvolvimento.

@@ -39,6 +39,9 @@
 .selos-study-row { border-bottom:1px solid #7776; padding:10px 0; }.selos-study-row label { display:block; margin-bottom:6px; }.selos-study-row select { width:100%; }
 .selos-source-traits > label { display:block; margin:8px 0; }
 .selos-sheet-section { flex:0 0 100%; padding:12px; margin-top:12px; border:1px solid #8b72a6; border-radius:5px; }.selos-sheet-section p { font-size:12px; line-height:1.5; }.selos-sheet-section button { width:auto; }
+.sd-contamination-controls { display:flex; align-items:center; justify-content:flex-end; gap:6px; margin:4px 0 10px; flex:0 0 auto; }
+.sd-contamination-controls > span { font-size:12px; font-weight:600; margin-right:3px; }
+.sd-contamination-controls > .sd-contamination-step { display:inline-flex; align-items:center; justify-content:center; flex:0 0 25px; width:25px; height:25px; min-height:25px; padding:0; font:600 18px/1 sans-serif; border-radius:4px; }
 .selos-chat h3 { margin:0 0 8px; }.selos-chat button { width:100%; }
 .selos-discovery-chat ul { list-style:none; padding:0; margin:10px 0 0; }.selos-discovery-chat li { padding:8px 0; border-top:1px solid currentColor; }.selos-discovery-chat li > * { display:block; overflow-wrap:anywhere; }.selos-discovery-chat .selos-recipe-original { font-style:italic; margin-top:2px; }.selos-discovery-chat small { margin-top:5px; font-size:.85em; opacity:.8; }
 .selos-token-menu { position:fixed; z-index:10000; display:flex; flex-direction:column; gap:4px; min-width:210px; padding:6px; border:1px solid #9275ab; border-radius:6px; background:#292131; box-shadow:0 4px 18px #0009; }

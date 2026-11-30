@@ -9,6 +9,7 @@ import {ingestStudyMessage,rescanStudyRequests} from "./study-requests.mjs";
 
 import {migrateResultLinks} from "./result-links.mjs";
 import {openHarvestConfig} from "./harvest-ui.mjs";
+import {initializeContamination,registerContaminationHooks,changeContamination,contaminationLevel} from "./contamination.mjs";
 
 let ready=false;
 Hooks.once("init",()=>{
@@ -27,7 +28,8 @@ Hooks.once("ready",()=>run(async()=>{
   if(game.system.id!=="dnd5e")return;
   await loadCatalog();ready=true;
   await migrateResultLinks();
-  game.modules.get(ID).api={openBook,openHarvest:()=>openBook(undefined,"harvest"),openRequests:()=>openBook(undefined,"requests"),openStudy,editComponentTraits,openTokenHarvest,configureTokenHarvest};
+  game.modules.get(ID).api={openBook,openHarvest:()=>openBook(undefined,"harvest"),openRequests:()=>openBook(undefined,"requests"),openStudy,editComponentTraits,openTokenHarvest,configureTokenHarvest,changeContamination,contaminationLevel};
+  await initializeContamination();
   if(canvas.ready)installTokenMenu();
   await rescanRequests();
   await rescanStudyRequests();
@@ -121,3 +123,4 @@ for(const event of ["createItem","updateItem","deleteItem"])Hooks.on(event,item=
 Hooks.on("updateToken",token=>{if(ready)refreshLootPanels(token);});
 Hooks.on("deleteToken",token=>{if(ready)closeLootPanels(token);});
 Hooks.on("updateSetting",setting=>{if(ready&&setting.key?.startsWith(`${ID}.`))refreshPlayerPanels();});
+registerContaminationHooks();

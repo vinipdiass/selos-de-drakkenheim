@@ -1,5 +1,15 @@
 # Histórico
 
+## 1.5.0
+
+- Adiciona Contaminação de 0 a 6 com botões pequenos de aumentar e diminuir na aba de efeitos ativos.
+- Mantém um efeito passivo por nível, com nome **Infecção X** e o ícone de mão esquelética solicitado. A redução remove somente os níveis superiores.
+- Automatiza metade da cura por Dados de Vida no descanso curto, bloqueio de recuperação de PV no descanso longo e Enfraquecido nas rolagens de Força. Perturbado fica descrito para aplicação manual.
+- Rola 1d20 ao concluir descansos longos contaminados, aumenta um nível no natural 1 e rola 1d6 por novo nível para anunciar mutações. O nível 6 anuncia Transformação Monstruosa.
+- Serializa alterações entre mestre e proprietários e registra comandos para evitar repetições após reconexões.
+- Permite instalação em Foundry V14 e D&D 5e até 6.0.x. Mantém V13.351 como versão verificada e documenta a necessidade de validação integrada em V14.
+- 190 testes automatizados e conferência de interface em duas sessões simuladas.
+
 ## 1.4.0
 
 - Troca os ícones de fechar janela e alternar controles por SVGs locais, preservando suas ações e rótulos acessíveis.
