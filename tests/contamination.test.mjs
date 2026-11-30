@@ -9,8 +9,23 @@ class Collection extends Map {
   get contents() { return [...this.values()]; }
 }
 
-let actor, dice, messages, warnings, effectId;
+let actor, dice, messages, warnings, effectId, databaseOperations;
 const hooks = new Map();
+
+function configureDatabaseOperation(parent, documentName, operation) {
+  // Foundry V14 mutates these options and retains parentUuid after building its socket request.
+  operation.parent = documentName === "Actor" ? parent.parent : parent;
+  if (!operation.parent && operation.parentUuid === parent.uuid) operation.parent = parent;
+  if (documentName === "Actor" && operation.parent?.documentName === "Actor") {
+    throw new Error("Actor is not a valid embedded Document within the Actor Document");
+  }
+  operation.documentName = documentName;
+  if (operation.parent) {
+    operation.parentUuid = operation.parent.uuid;
+    delete operation.parent;
+  }
+  databaseOperations.push(operation);
+}
 
 class ActorFixture {
   constructor() {
@@ -25,8 +40,9 @@ class ActorFixture {
   }
   getFlag(scope, key) { return structuredClone(this.flags[scope]?.[key]); }
   testUserPermission(user) { return user.id === "owner" || user.isGM; }
-  async update(changes) {
+  async update(changes, operation = {}) {
     if (this.failUpdate) throw new Error("Gravação indisponível");
+    configureDatabaseOperation(this, "Actor", operation);
     for (const [key, value] of Object.entries(changes)) {
       const path = key.split(".");
       let target = this;
@@ -34,9 +50,10 @@ class ActorFixture {
       target[path.at(-1)] = structuredClone(value);
     }
   }
-  async createEmbeddedDocuments(type, sources) {
+  async createEmbeddedDocuments(type, sources, operation = {}) {
     assert.equal(type, "ActiveEffect");
     if (this.failEffects) { this.failEffects = false; throw new Error("Efeitos indisponíveis"); }
+    configureDatabaseOperation(this, type, operation);
     return sources.map(source => {
       const effect = {
         ...structuredClone(source), id: `effect-${++effectId}`, parent: this,
@@ -46,12 +63,14 @@ class ActorFixture {
       return effect;
     });
   }
-  async updateEmbeddedDocuments(type, updates) {
+  async updateEmbeddedDocuments(type, updates, operation = {}) {
     assert.equal(type, "ActiveEffect");
+    configureDatabaseOperation(this, type, operation);
     for (const update of updates) Object.assign(this.effects.get(update._id), structuredClone(update));
   }
-  async deleteEmbeddedDocuments(type, ids) {
+  async deleteEmbeddedDocuments(type, ids, operation = {}) {
     assert.equal(type, "ActiveEffect");
+    configureDatabaseOperation(this, type, operation);
     for (const id of ids) this.effects.delete(id);
   }
   async initiateRest(config) { return this.restAction?.(config); }
@@ -86,6 +105,7 @@ function reset(level = 0) {
   messages = [];
   warnings = [];
   effectId = 0;
+  databaseOperations = [];
   const user = {id: "owner", active: true, isGM: false};
   globalThis.game = {user, system: {id: "dnd5e"}, users: new Collection([[user.id, user]]), actors: new Collection(), messages: new Collection()};
   globalThis.CONFIG = {Actor: {documentClass: ActorFixture}};
@@ -165,6 +185,18 @@ test("alterações rápidas são serializadas e não duplicam os efeitos", async
   await Promise.all([contamination.changeContamination(actor, 1), contamination.changeContamination(actor, 1), contamination.changeContamination(actor, 1)]);
   assert.equal(contamination.contaminationLevel(actor), 3);
   assert.equal(actor.effects.size, 3);
+});
+
+test("subir e descer após a primeira Infecção usa opções independentes para personagem e efeitos", async () => {
+  reset(); dice.push(...Array(9).fill(6));
+  const inventory = structuredClone(actor.items.contents);
+  for (const [delta, expected] of [[1, 1], [1, 2], [-1, 1], [1, 2], [-2, 0], [6, 6], [-6, 0]]) {
+    await contamination.changeContamination(actor, delta);
+    assert.equal(contamination.contaminationLevel(actor), expected);
+    assert.equal(actor.effects.size, expected);
+  }
+  assert.equal(new Set(databaseOperations).size, databaseOperations.length);
+  assert.deepEqual(actor.items.contents, inventory);
 });
 
 test("permissões e deltas inválidos impedem alterações", async () => {

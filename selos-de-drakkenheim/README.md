@@ -14,7 +14,7 @@ Depois, abra o mundo D&D 5e e ative **Selos de Drakkenheim** em **Gerenciar mód
 
 ## Instalação manual
 
-1. Extraia `selos-de-drakkenheim-v1.5.0.zip` dentro da pasta `Data/modules` do seu Foundry.
+1. Extraia `selos-de-drakkenheim-v1.5.1.zip` dentro da pasta `Data/modules` do seu Foundry.
 2. Confirme que o arquivo está em `Data/modules/selos-de-drakkenheim/module.json`, sem uma pasta duplicada no caminho.
 3. Reinicie o Foundry, abra seu mundo D&D 5e e ative **Selos de Drakkenheim** em **Gerenciar módulos**.
 
@@ -163,7 +163,7 @@ Esses dados acompanham a cópia de segurança normal do mundo. O módulo não mo
 
 ## Validação desta versão
 
-A versão 1.5.0 passa em 190 testes automatizados. A Contaminação tem testes de efeitos cumulativos, redução de sintomas, descanso, limites de PV, mutações, transformação, permissões, comandos simultâneos e recuperação de efeitos interrompidos. A interface foi conferida em duas sessões simuladas de mestre e jogador com o CSS do Foundry, incluindo a preservação do inventário e dos demais efeitos.
+A versão 1.5.1 passa em 191 testes automatizados. A Contaminação tem testes de efeitos cumulativos, redução de sintomas, descanso, limites de PV, mutações, transformação, permissões, comandos simultâneos e recuperação de efeitos interrompidos. A interface foi conferida em duas sessões simuladas de mestre e jogador com o CSS do Foundry, incluindo a preservação do inventário e dos demais efeitos.
 
 Os botões nativos de fechar janela e alternar controles usam ícones SVG locais: X e ajustes, preservando as ações e os rótulos acessíveis do Foundry. Eles não dependem da fonte de ícones.
 

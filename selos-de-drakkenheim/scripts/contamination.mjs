@@ -12,7 +12,6 @@ export const CONTAMINATION_SYMPTOMS = [
   "Transformação Monstruosa!"
 ];
 
-const managedOptions = {selosContamination: true};
 const shortRests = new WeakMap();
 const restIds = new WeakMap();
 const halvedHitDice = new WeakSet();
@@ -69,9 +68,10 @@ export async function synchronizeInfections(actor) {
   for (let tier = 1; tier <= level; tier++) {
     if (!retained.has(tier)) create.push(infectionData(tier, actor));
   }
-  if (remove.length) await actor.deleteEmbeddedDocuments("ActiveEffect", remove, managedOptions);
-  if (update.length) await actor.updateEmbeddedDocuments("ActiveEffect", update, managedOptions);
-  if (create.length) await actor.createEmbeddedDocuments("ActiveEffect", create, managedOptions);
+  // Foundry adds parentUuid to these options, so each document operation needs its own object.
+  if (remove.length) await actor.deleteEmbeddedDocuments("ActiveEffect", remove, {selosContamination: true});
+  if (update.length) await actor.updateEmbeddedDocuments("ActiveEffect", update, {selosContamination: true});
+  if (create.length) await actor.createEmbeddedDocuments("ActiveEffect", create, {selosContamination: true});
 }
 
 async function synchronizeSafely(actor) {
@@ -108,7 +108,7 @@ async function commitLevel(actor, nextLevel, extraChanges = {}) {
     const roll = await new Roll("1d6").evaluate();
     mutations.push({level, roll});
   }
-  await actor.update({[`flags.${ID}.contamination`]: nextLevel, ...extraChanges}, managedOptions);
+  await actor.update({[`flags.${ID}.contamination`]: nextLevel, ...extraChanges}, {selosContamination: true});
   await synchronizeSafely(actor);
   return {previousLevel, level: nextLevel, mutations};
 }
@@ -152,7 +152,7 @@ function applyContaminationChange(actor, delta, commandId) {
       [`flags.${ID}.contaminationCommands.${commandId}`]: {previousLevel, level: nextLevel}
     } : {};
     if (previousLevel === nextLevel) {
-      if (commandId) await actor.update(receipt, managedOptions);
+      if (commandId) await actor.update(receipt, {selosContamination: true});
       await synchronizeSafely(actor);
       return {previousLevel, level: nextLevel, mutations: []};
     }

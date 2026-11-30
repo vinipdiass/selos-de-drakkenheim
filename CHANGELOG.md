@@ -1,5 +1,12 @@
 # Histórico
 
+## 1.5.1
+
+- Corrige o erro **Actor is not a valid embedded Document within the Actor Document** ao aumentar ou diminuir a Contaminação depois de criar a primeira Infecção.
+- Cada gravação recebe suas próprias opções, evitando reaproveitar o `parentUuid` acrescentado pelo Foundry V14 nas operações dos efeitos.
+- Acrescenta regressão para a sequência de subir e descer níveis e atualiza a simulação das opções mutáveis do banco.
+- 191 testes automatizados e interface de Contaminação conferida em duas sessões simuladas.
+
 ## 1.5.0
 
 - Adiciona Contaminação de 0 a 6 com botões pequenos de aumentar e diminuir na aba de efeitos ativos.
